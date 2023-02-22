@@ -1,7 +1,3 @@
----
-title: "Boxcar Google Search"
-description: "A BoxCar that use the SERP api to retrieve information from a Google Search"
----
 
 
 ## What is it?
