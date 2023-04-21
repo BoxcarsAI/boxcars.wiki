@@ -71,14 +71,22 @@ puts calc.run "what is pi to the forth power divided by 22.1?"
 ### Boxcars currently implemmented
 
 Here is what we have so far, but please put up a PR with your new ideas.
-- Search: uses the SERP API to do seaches
+- GoogleSearch: uses the SERP API to do searches
+- WikipediaSearch: similar, but only searches Wikipedia (and you do not need a key)
 - Calculator: uses an Engine to generate ruby code to do math
 - SQL: given an ActiveRecord connection, it will generate and run sql statments from a prompt.
+- ActiveRecord: like the SQL Boxcar, uses ActiveRecord statement generation and running from a prompt.
+
+### Engines currently implemented
+
+There are several new LLM's seeminly being released every week. If you have one you like, just copy the Openai engine and submit your PR. Here is what we currently have
+- Openai - the OpenAI API. You can pass the model you want to use, or let it default to `gpt-3.5-turbo`
+- Gpt4all_eng - Just added. Run your Boxcars locally.
 
 ### Run a list of Boxcars
 ```ruby
 # run a Train for a calculator, and search using default Engine
-boxcars = [Boxcars::Calculator.new, Boxcars::Serp.new]
+boxcars = [Boxcars::Calculator.new, Boxcars::GoogleSearch.new]
 train = Boxcars.train.new(boxcars: boxcars)
 puts train.run "What is pi times the square root of the average temperature in Austin TX in January?"
 ```
